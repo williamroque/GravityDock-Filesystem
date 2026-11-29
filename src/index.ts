@@ -8,6 +8,7 @@ import { FileWatcherNode } from './nodes/watch/FileWatcherNode';
 import { DirectoryWatcherNode } from './nodes/watch/DirectoryWatcherNode';
 import { ListDirectoryNode } from './nodes/operations/ListDirectoryNode';
 import { FilterFilesNode } from './nodes/operations/FilterFilesNode';
+import { FindFilesNode } from './nodes/operations/FindFilesNode';
 import { FileStatNode } from './nodes/operations/FileStatNode';
 import { MakeDirectoryNode } from './nodes/operations/MakeDirectoryNode';
 import { ReadFileNode } from './nodes/io/ReadFileNode';
@@ -38,6 +39,7 @@ const nodes = [
     new DirectoryWatcherNode(),
     new ListDirectoryNode(),
     new FilterFilesNode(),
+    new FindFilesNode(),
     new FileStatNode(),
     new MakeDirectoryNode(),
     new ReadFileNode(),

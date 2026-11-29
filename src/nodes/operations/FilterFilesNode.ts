@@ -2,6 +2,7 @@ import { BaseNode } from '@gravitydock/types';
 import type { InputDefinition, OutputDefinition, PropertyDefinition } from '@gravitydock/types';
 
 import type { GravityDockAPI } from '@gravitydock/types';
+import { compileGlobPatterns, matchesGlobPatterns } from '../../utils/GlobUtils';
 import { normalizePathInput } from '../../utils/PathUtils';
 
 declare const gravityDock: GravityDockAPI;
@@ -34,28 +35,12 @@ export class FilterFilesNode extends BaseNode {
         const normalizedFiles = await Promise.all(files.map((f: unknown) => normalizePathInput(f)));
         if (!pattern && !onlyDirectories) return { 'Filtered Files': normalizedFiles };
 
-        let regexes: RegExp[] = [];
-        if (pattern) {
-            const patterns = pattern.split(',').map(p => p.trim()).filter(Boolean);
-            regexes = patterns.map(p => {
-                let regexStr = '^';
-                for (let i = 0; i < p.length; i++) {
-                    const c = p[i];
-                    if (c === '*') regexStr += '.*';
-                    else if (c === '?') regexStr += '.';
-                    else if (/[.+^${}()|[\]\\]/.test(c)) regexStr += '\\' + c;
-                    else regexStr += c;
-                }
-                regexStr += '$';
-                return new RegExp(regexStr, 'i');
-            });
-        }
+        const regexes = compileGlobPatterns(pattern);
 
         const results = await Promise.all(normalizedFiles.map(async (f: string) => {
             if (!f) return false;
-            if (regexes.length > 0) {
-                const matchesPattern = regexes.some(r => r.test(f) || r.test(f.split('/').pop() || '') || r.test(f.split('\\').pop() || ''));
-                if (!matchesPattern) return false;
+            if (regexes.length > 0 && !matchesGlobPatterns(f, regexes)) {
+                return false;
             }
             if (onlyDirectories) {
                 try {
