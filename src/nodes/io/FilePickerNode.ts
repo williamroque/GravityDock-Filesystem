@@ -74,6 +74,7 @@ export class FilePickerNode extends ExecuteNode {
         }
 
         let selectedPath = '';
+        let canceled = false;
 
         if (isSave) {
             const showSaveDialogFn = (typeof gravityDock !== 'undefined' && (gravityDock.dialog?.showSaveDialog || gravityDock.fs?.showSaveDialog))
@@ -90,7 +91,9 @@ export class FilePickerNode extends ExecuteNode {
                         filters,
                         defaultPath: properties['path'] ? String(properties['path']) : undefined
                     });
-                    if (result && !result.canceled && result.filePath) {
+                    if (result?.canceled) {
+                        canceled = true;
+                    } else if (result && result.filePath) {
                         selectedPath = result.filePath;
                     }
                 } catch (err) {
@@ -113,13 +116,25 @@ export class FilePickerNode extends ExecuteNode {
                         filters,
                         defaultPath: properties['path'] ? String(properties['path']) : undefined
                     });
-                    if (result && !result.canceled && result.filePaths && result.filePaths.length > 0) {
+                    if (result?.canceled) {
+                        canceled = true;
+                    } else if (result && result.filePaths && result.filePaths.length > 0) {
                         selectedPath = result.filePaths[0];
                     }
                 } catch (err) {
                     console.error('FilePicker open dialog error:', err);
                 }
             }
+        }
+
+        if (canceled) {
+            return {
+                'Path': '',
+                'Is Directory': isDirectory,
+                'Extension': '',
+                'Exists': false,
+                _emitPorts: []
+            };
         }
 
         if (!selectedPath) {
