@@ -1,6 +1,5 @@
 import { BaseNode } from '@gravitydock/types';
 import type { InputDefinition, OutputDefinition, PropertyDefinition, GravityDockAPI } from '@gravitydock/types';
-import { dirname } from '../../utils/PathUtils';
 
 declare const gravityDock: GravityDockAPI;
 
@@ -21,7 +20,6 @@ export class CurrentDirectoryNode extends BaseNode {
     async evaluate(inputs: Record<string, any>, properties: Record<string, any>): Promise<Record<string, any>> {
         if (properties['_isGeneratedScript']) {
             const scriptDir = properties['_currentDirectory']
-                || (properties['_currentFilePath'] ? dirname(String(properties['_currentFilePath'])) : '')
                 || (typeof __dirname !== 'undefined' ? __dirname : '')
                 || (typeof process !== 'undefined' && process.cwd ? process.cwd() : '');
             return {
