@@ -20,6 +20,7 @@ export class FindFilesNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-find-files';
     readonly displayName = 'Find Files';
+    readonly description = 'Searches a directory for files or folders matching include and exclude glob patterns.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

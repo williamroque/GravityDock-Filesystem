@@ -5,6 +5,7 @@ import { dirname, normalizePathInput } from '../../utils/PathUtils';
 export class PathDirnameNode extends BaseNode {
     readonly typeId = 'fs-path-dirname';
     readonly displayName = 'Path Dirname';
+    readonly description = 'Returns the parent directory portion of a file or folder path.';
     readonly category = { name: 'Path', accent: 'indigo-500' as any };
     readonly visible = true;
 

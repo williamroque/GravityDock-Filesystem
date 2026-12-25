@@ -10,6 +10,7 @@ export class UnzipNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-unzip';
     readonly displayName = 'Unzip';
+    readonly description = 'Extracts a zip archive into a destination directory with optional overwrite.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

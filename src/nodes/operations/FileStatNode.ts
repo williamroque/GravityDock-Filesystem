@@ -10,6 +10,7 @@ export class FileStatNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-stat';
     readonly displayName = 'File Stat';
+    readonly description = 'Reads filesystem metadata such as type and size for a file or directory path.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

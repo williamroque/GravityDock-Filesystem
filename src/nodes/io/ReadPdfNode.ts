@@ -15,6 +15,7 @@ export class ReadPdfNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-read-pdf';
     readonly displayName = 'Read PDF Text';
+    readonly description = 'Extracts plain text content from a PDF file on disk.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

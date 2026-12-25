@@ -10,6 +10,7 @@ export class MoveToTrashNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-move-to-trash';
     readonly displayName = 'Move to Trash';
+    readonly description = 'Moves one or more files or directories to the system trash.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

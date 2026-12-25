@@ -5,6 +5,7 @@ import { extractPathString, join, normalizePathInput } from '../../utils/PathUti
 export class PathJoinNode extends BaseNode {
     readonly typeId = 'fs-path-join';
     readonly displayName = 'Path Join';
+    readonly description = 'Joins two path segments together using platform-aware separators.';
     readonly category = { name: 'Path', accent: 'indigo-500' as any };
     readonly visible = true;
 

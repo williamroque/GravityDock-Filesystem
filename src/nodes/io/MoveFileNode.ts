@@ -11,6 +11,7 @@ export class MoveFileNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-move-file';
     readonly displayName = 'Move File';
+    readonly description = 'Moves one or more files or directories to a destination path or folder.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

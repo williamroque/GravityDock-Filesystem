@@ -10,6 +10,7 @@ export class ReadFileNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-read-file';
     readonly displayName = 'Read File';
+    readonly description = 'Reads the text contents of a file from disk.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

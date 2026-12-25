@@ -11,6 +11,7 @@ export class ListDirectoryNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-list-dir';
     readonly displayName = 'List Directory';
+    readonly description = 'Lists entries inside a directory, optionally recursing into subdirectories.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

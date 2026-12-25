@@ -6,6 +6,7 @@ declare const gravityDock: GravityDockAPI;
 export class CurrentDirectoryNode extends BaseNode {
     readonly typeId = 'fs-current-directory';
     readonly displayName = 'Current Directory';
+    readonly description = 'Outputs the current script directory, or the user home directory in the app.';
     readonly category = { name: 'Path', accent: 'indigo-500' as any };
     readonly visible = true;
 

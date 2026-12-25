@@ -10,6 +10,7 @@ export class ZipNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-zip';
     readonly displayName = 'Zip';
+    readonly description = 'Compresses one or more files or directories into a zip archive.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

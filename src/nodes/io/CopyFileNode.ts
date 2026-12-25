@@ -11,6 +11,7 @@ export class CopyFileNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-copy-file';
     readonly displayName = 'Copy File';
+    readonly description = 'Copies one or more files or directories to a destination path or folder.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

@@ -5,6 +5,7 @@ import { normalizePathInput, resolve } from '../../utils/PathUtils';
 export class PathResolveNode extends BaseNode {
     readonly typeId = 'fs-path-resolve';
     readonly displayName = 'Path Resolve';
+    readonly description = 'Resolves two path segments into a normalized absolute path.';
     readonly category = { name: 'Path', accent: 'indigo-500' as any };
     readonly visible = true;
 

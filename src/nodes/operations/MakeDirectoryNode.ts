@@ -10,6 +10,7 @@ export class MakeDirectoryNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-mkdir';
     readonly displayName = 'Make Directory';
+    readonly description = 'Creates a directory at the given path, optionally creating parent folders.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

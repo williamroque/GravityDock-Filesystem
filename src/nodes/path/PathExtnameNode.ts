@@ -5,6 +5,7 @@ import { extname, normalizePathInput } from '../../utils/PathUtils';
 export class PathExtnameNode extends BaseNode {
     readonly typeId = 'fs-path-extname';
     readonly displayName = 'Path Extname';
+    readonly description = 'Extracts the file extension from a path.';
     readonly category = { name: 'Path', accent: 'indigo-500' as any };
     readonly visible = true;
 

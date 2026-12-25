@@ -9,6 +9,7 @@ declare const gravityDock: GravityDockAPI;
 export class DirectoryWatcherNode extends EventNode {
     readonly typeId = 'fs-watch-directory';
     readonly displayName = 'Watch Directory';
+    readonly description = 'Watches a directory for filesystem changes and emits the affected path and event name.';
     readonly category = { name: 'Watch', accent: 'amber-400' as any };
     readonly visible = true;
 

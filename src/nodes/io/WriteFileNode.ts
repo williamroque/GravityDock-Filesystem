@@ -10,6 +10,7 @@ export class WriteFileNode extends ExecuteNode {
     readonly category = { name: 'Filesystem', accent: 'blue-500' } as any;
     readonly typeId = 'fs-write-file';
     readonly displayName = 'Write File';
+    readonly description = 'Writes text content to a file path on disk.';
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [

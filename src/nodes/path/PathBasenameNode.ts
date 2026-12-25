@@ -5,6 +5,7 @@ import { basename, normalizePathInput } from '../../utils/PathUtils';
 export class PathBasenameNode extends BaseNode {
     readonly typeId = 'fs-path-basename';
     readonly displayName = 'Path Basename';
+    readonly description = 'Extracts the final filename segment of a path, optionally stripping an extension.';
     readonly category = { name: 'Path', accent: 'indigo-500' as any };
     readonly visible = true;
 

@@ -10,6 +10,7 @@ declare const gravityDock: GravityDockAPI;
 export class FilterFilesNode extends BaseNode {
     readonly typeId = 'fs-filter-files';
     readonly displayName = 'Filter Files';
+    readonly description = 'Filters an array of file paths by glob patterns and an optional directories-only flag.';
     readonly category = { name: 'Operations', accent: 'sky-500' as any };
     readonly visible = true;
 

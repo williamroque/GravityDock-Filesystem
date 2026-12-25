@@ -7,6 +7,7 @@ declare const gravityDock: GravityDockAPI;
 export class FilePickerNode extends ExecuteNode {
     readonly typeId = 'fs-file-picker';
     readonly displayName = 'File Picker';
+    readonly description = 'Opens a native open or save dialog and outputs the chosen path with basic metadata.';
     readonly category = { name: 'I/O', accent: 'fuchsia-500' as any };
     readonly visible = true;
 

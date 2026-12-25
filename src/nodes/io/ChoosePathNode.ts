@@ -5,6 +5,7 @@ import { normalizePathInput } from '../../utils/PathUtils';
 export class ChoosePathNode extends BaseNode {
     readonly typeId = 'fs-choose-path';
     readonly displayName = 'Choose Path';
+    readonly description = 'Outputs a selected file or directory path from a picker property.';
     readonly category = { name: 'I/O', accent: 'fuchsia-500' as any };
     readonly visible = true;
 
