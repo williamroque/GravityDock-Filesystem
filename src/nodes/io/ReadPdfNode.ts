@@ -2,7 +2,6 @@ import { ExecuteNode } from '@gravitydock/types';
 import type { InputDefinition, OutputDefinition, PropertyDefinition } from '@gravitydock/types';
 import type { GravityDockAPI } from '@gravitydock/types';
 import { PDFParse } from 'pdf-parse';
-import { Buffer } from 'buffer';
 import { workerData } from './workerData';
 import { normalizePathInput } from '../../utils/PathUtils';
 
@@ -43,7 +42,12 @@ export class ReadPdfNode extends ExecuteNode {
         
         try {
             const dataBase64 = await gravityDock.fs.readFile(p, 'base64' as any);
-            const parser = new PDFParse({ data: Buffer.from(dataBase64, 'base64') });
+            const binary = atob(dataBase64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i += 1) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            const parser = new PDFParse({ data: bytes });
             const pdfData = await parser.getText();
             
             return { 'Content': pdfData.text };
