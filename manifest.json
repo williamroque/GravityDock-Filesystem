@@ -16,5 +16,8 @@
       "label": "File Stat",
       "color": "sky-400"
     }
-  ]
+  ],
+  "author": "Gravity Dock",
+  "license": "MIT",
+  "minAppVersion": "1.1.0"
 }
